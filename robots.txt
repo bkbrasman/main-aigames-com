@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bkbrasman.github.io/main-aigames-com/sitemap.xml

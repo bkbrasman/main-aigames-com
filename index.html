@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>爱游戏 · 稳定入口与页面说明</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f1f7fa;
+            color: #1e2c3a;
+            line-height: 1.7;
+            padding: 2rem 1.25rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .page {
+            max-width: 980px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 32px;
+            box-shadow: 0 8px 24px rgba(0, 50, 70, 0.06);
+            padding: 2.5rem 2rem;
+            transition: all 0.2s ease;
+        }
+
+        /* 开场短句 — 入口式的节奏 */
+        .opening-line {
+            font-size: 1.9rem;
+            font-weight: 450;
+            letter-spacing: -0.01em;
+            color: #0b4c5c;
+            margin-bottom: 0.75rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #b3d9da;
+            display: inline-block;
+        }
+        .opening-line::before {
+            content: "◈ ";
+            color: #309f9f;
+            font-size: 1.2rem;
+        }
+
+        .byline {
+            color: #3f6a78;
+            font-size: 1rem;
+            margin-bottom: 2rem;
+            border-left: 4px solid #7abfbf;
+            padding-left: 1rem;
+            background: #eef6f7;
+            border-radius: 0 12px 12px 0;
+            padding: 0.75rem 1rem;
+        }
+
+        /* 承接段落  */
+        .context-block {
+            background: #f7fbfc;
+            padding: 1.8rem 2rem;
+            border-radius: 24px;
+            margin: 1.5rem 0 2.2rem 0;
+            box-shadow: inset 0 0 0 1px #d2e6e8;
+        }
+        .context-block p {
+            margin-bottom: 1.2rem;
+        }
+        .context-block p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* 网格卡片 — 特点列表 */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.5rem;
+            margin: 2.2rem 0 2.5rem;
+        }
+
+        .feature-card {
+            background: #ffffff;
+            border: 1px solid #daeef0;
+            border-radius: 24px;
+            padding: 1.6rem 1.2rem 1.5rem;
+            box-shadow: 0 4px 8px rgba(46, 126, 126, 0.04);
+            transition: 0.2s ease;
+            position: relative;
+        }
+        .feature-card:hover {
+            border-color: #62b3b6;
+            box-shadow: 0 8px 16px rgba(10, 80, 82, 0.08);
+            transform: translateY(-2px);
+        }
+
+        .feature-card .card-icon {
+            font-size: 1.8rem;
+            line-height: 1;
+            margin-bottom: 0.75rem;
+            display: block;
+            color: #2c878a;
+        }
+
+        .feature-card h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+            color: #12404b;
+            letter-spacing: 0.2px;
+        }
+
+        .feature-card p {
+            font-size: 0.95rem;
+            color: #2f5560;
+        }
+
+        /* 温和结尾 + 附加说明段 */
+        .gentle-closing {
+            background: #e3f0f0;
+            border-radius: 24px;
+            padding: 1.8rem 2rem;
+            margin-top: 2.2rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .closing-text {
+            flex: 2 1 220px;
+        }
+        .closing-text p {
+            font-size: 1rem;
+            margin-bottom: 0.4rem;
+        }
+        .closing-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        .closing-link-wrap {
+            flex: 0 0 auto;
+            background: #ffffffd9;
+            padding: 0.7rem 1.6rem;
+            border-radius: 60px;
+            box-shadow: 0 2px 6px rgba(0,60,60,0.04);
+            border: 1px solid #b7d5d6;
+        }
+
+        /* 链接 — 严格符合可见文本「爱游戏」 */
+        .inline-link {
+            color: #1b6f74;
+            font-weight: 550;
+            text-decoration: none;
+            border-bottom: 2px solid #b3dbdb;
+            padding-bottom: 0.1rem;
+            transition: 0.15s;
+        }
+        .inline-link:hover {
+            color: #064956;
+            border-bottom-color: #064956;
+        }
+
+        .standalone-link {
+            color: #085e62;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 1.15rem;
+            letter-spacing: 0.3px;
+            display: inline-block;
+            background: transparent;
+            padding: 0.2rem 0.2rem;
+            border-radius: 30px;
+            transition: 0.15s;
+        }
+        .standalone-link:hover {
+            background: #ddf0f2;
+            color: #01373e;
+        }
+
+        /* FAQ 摘要 (简短) */
+        .faq-mini {
+            margin: 2rem 0 1rem;
+            padding: 1.4rem 1.8rem;
+            background: #f4fafb;
+            border-radius: 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .faq-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.1rem;
+        }
+        .faq-q {
+            font-weight: 600;
+            color: #10505b;
+        }
+        .faq-a {
+            color: #355b64;
+            font-size: 0.95rem;
+            padding-left: 1rem;
+            border-left: 2px solid #bfddde;
+        }
+
+        /* 响应式 */
+        @media (max-width: 600px) {
+            body {
+                padding: 1rem 0.75rem;
+            }
+            .page {
+                padding: 1.5rem 1rem;
+                border-radius: 24px;
+            }
+            .opening-line {
+                font-size: 1.5rem;
+            }
+            .feature-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 1rem;
+            }
+            .context-block {
+                padding: 1.2rem 1rem;
+            }
+            .gentle-closing {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 1.2rem 1.2rem;
+            }
+            .closing-link-wrap {
+                align-self: flex-start;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* 小点缀 */
+        .divider-dot {
+            color: #6eb0b0;
+            margin: 0 0.25rem;
+        }
+        .footnote {
+            margin-top: 2.2rem;
+            font-size: 0.85rem;
+            color: #60838a;
+            border-top: 1px solid #cee4e5;
+            padding-top: 1.2rem;
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <!-- 开场短句 -->
+    <div class="opening-line">一个能稳定找到的起点</div>
+
+    <!-- 轻量副线 -->
+    <div class="byline">从一处安静的页面，开始了解 <a href="https://main-aigames.com" class="inline-link">爱游戏</a> 所关注的领域与日常。</div>
+
+    <!-- 承接段落：从稳定入口和页面说明的角度展开 -->
+    <div class="context-block">
+        <p>许多时候，一个清晰、不变的入口比什么都重要。你不必反复搜索，不必担心链接失效——<a href="https://main-aigames.com" class="inline-link">爱游戏</a> 的主页正是按照这样的想法维护的。它不追求眼花缭乱的开场，而是把信息放在你能自然看到的位置。</p>
+        <p>这个页面本身也可以看作一张简单的“说明卡”：告诉你这里有什么、可以期待什么，以及如何保持联系。我们相信，平实的说明往往比浮夸的渲染更持久。</p>
+    </div>
+
+    <!-- 特点列表 (网格卡片) -->
+    <div class="feature-grid">
+        <div class="feature-card">
+            <span class="card-icon">🪁</span>
+            <h3>稳定的访问</h3>
+            <p>域名与结构保持长期一致，减少不必要的跳转与变动。</p>
+        </div>
+        <div class="feature-card">
+            <span class="card-icon">🧭</span>
+            <h3>页面即入口</h3>
+            <p>主页承担清晰的导引角色，不堆砌无关模块，保持整洁。</p>
+        </div>
+        <div class="feature-card">
+            <span class="card-icon">📋</span>
+            <h3>直接说明</h3>
+            <p>功能、内容与方向都以直白的方式列出，避免模糊表述。</p>
+        </div>
+        <div class="feature-card">
+            <span class="card-icon">🔄</span>
+            <h3>渐进更新</h3>
+            <p>信息按实际需要调整，而非频繁翻新制造新鲜感。</p>
+        </div>
+    </div>
+
+    <!-- 一个从场景出发的自然段落 -->
+    <div style="margin: 1.4rem 0 1.8rem; padding: 0.2rem 0;">
+        <p style="margin-bottom: 0.8rem;">假设你刚听说某个游戏社区或工具，第一件事可能是找一个不会失效的地址记下来。<a href="https://main-aigames.com" class="inline-link">爱游戏</a> 的首页正好充当这样的角色——不管你是初次到访，还是隔了一段时间再回来，页面的布局和信息优先级都保持一致。你不需要重新适应。</p>
+        <p style="color: #1b5f68; background: #ecf5f3; padding: 0.6rem 1.2rem; border-radius: 40px; display: inline-block;">把主页当作一个固定的坐标，比每次都从头搜索要省力得多。</p>
+    </div>
+
+    <!-- 简短 FAQ 摘要 —— 从常见疑问切入 -->
+    <div class="faq-mini">
+        <div class="faq-item">
+            <span class="faq-q">▸ 这个页面主要说明什么？</span>
+            <span class="faq-a">说明 <a href="https://main-aigames.com" class="inline-link">爱游戏</a> 作为稳定入口的角色，以及它的内容特点与使用方式。</span>
+        </div>
+        <div class="faq-item">
+            <span class="faq-q">▸ 页面会频繁改变吗？</span>
+            <span class="faq-a">不会。结构和主要说明保持稳定；若有更新会以补充方式呈现。</span>
+        </div>
+    </div>
+
+    <!-- 温和结尾 + 再次包含链接（可见文本：爱游戏） -->
+    <div class="gentle-closing">
+        <div class="closing-text">
+            <p>如果你需要一个长期可用的书签，或者想向朋友推荐一个清晰的起点，不妨记住这个地址。</p>
+            <p style="margin-top: 0.3rem; font-size: 0.95rem; color: #3b6d78;">页面的意义，有时就在于它一直在那里，不变，可访问。</p>
+        </div>
+        <div class="closing-link-wrap">
+            <a href="https://main-aigames.com" class="standalone-link">爱游戏</a>
+        </div>
+    </div>
+
+    <!-- 极简脚注，让页面更完整 -->
+    <div class="footnote">
+        <span>◈ 页面说明 · 版本节奏</span>
+        <span class="divider-dot"> · </span>
+        <span>网格卡片 · 蓝绿点缀</span>
+    </div>
+
+</div>
+</body>
+</html>
